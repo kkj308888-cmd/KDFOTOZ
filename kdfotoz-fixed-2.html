@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="KD FOTOZ — Wedding, pre-wedding and portrait photography in Jaipur, Rajasthan.">
+  <title>KD FOTOZ | Wedding Photography — Jaipur</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --paper: #f1eee8;
+      --ink: #282521;
+      --muted: #77716a;
+      --accent: #aa8967;
+      --line: #e5e0d8;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --ease: .35s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.locked { overflow: hidden; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: block; color: var(--accent); text-transform: uppercase;
+      letter-spacing: .24em; font-size: .68rem; font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .section-heading { text-align: center; max-width: 680px; margin: 0 auto 46px; }
+    .section-heading h2 { font: 300 clamp(2.5rem, 5vw, 4rem)/1.05 var(--serif); }
+    .section-heading h2 em { color: var(--accent); font-weight: 400; }
+    .section-heading p { color: var(--muted); margin-top: 15px; font-size: .9rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 25px; border: 1px solid var(--ink);
+      background: transparent; color: var(--ink); text-transform: uppercase;
+      letter-spacing: .15em; font-size: .67rem; font-weight: 500;
+      transition: var(--ease);
+    }
+    .button:hover { background: var(--ink); color: white; }
+    .button.light { color: white; border-color: rgba(255,255,255,.75); }
+    .button.light:hover { background: white; color: var(--ink); }
+
+    /* Navigation */
+    .site-header {
+      height: 82px; position: fixed; z-index: 1000; inset: 0 0 auto;
+      display: flex; align-items: center; transition: var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled {
+      height: 70px; background: rgba(250,249,246,.95);
+      backdrop-filter: blur(12px); border-color: var(--line);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      font: 500 1.65rem/1 var(--serif); letter-spacing: .16em;
+      white-space: nowrap;
+    }
+    .logo small {
+      display: block; font: 500 .52rem/1.5 var(--sans);
+      letter-spacing: .38em; color: var(--accent); text-align: center;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: .66rem; font-weight: 500; letter-spacing: .16em;
+      text-transform: uppercase; position: relative; padding: 8px 0;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 0; height: 1px; background: var(--accent); transition: var(--ease);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { padding: 12px 17px; font-size: .62rem; }
+    .menu-toggle {
+      display: none; width: 38px; height: 38px; border: 0;
+      background: transparent; position: relative; z-index: 1100;
+    }
+    .menu-toggle span {
+      display: block; height: 1px; width: 24px; background: var(--ink);
+      margin: 6px auto; transition: var(--ease);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 680px; height: 100svh; max-height: 950px;
+      display: grid; place-items: center; position: relative;
+      color: white; text-align: center; overflow: hidden; background: #62594f;
+    }
+    .hero-image { position: absolute; inset: 0; }
+    .hero-image img { object-position: center 42%; animation: slowZoom 22s ease-in-out infinite alternate; }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20,18,16,.38), rgba(20,18,16,.15) 45%, rgba(20,18,16,.55));
+    }
+    @keyframes slowZoom { to { transform: scale(1.07); } }
+    .hero-content { position: relative; z-index: 1; width: min(850px, calc(100% - 40px)); padding-top: 55px; }
+    .hero-content .eyebrow { color: #eee2d4; }
+    .hero h1 { font: 300 clamp(3.2rem, 8vw, 6.8rem)/.98 var(--serif); color: white; }
+    .hero h1 em { color: #eee2d4; }
+    .hero-copy { color: rgba(255,255,255,.88); max-width: 510px; margin: 24px auto 30px; font-size: .9rem; }
+    .scroll-note {
+      position: absolute; z-index: 2; bottom: 25px; left: 50%;
+      transform: translateX(-50%); color: white; font-size: .6rem;
+      letter-spacing: .22em; text-transform: uppercase;
+    }
+
+    /* Intro */
+    .intro { padding: 105px 0 90px; text-align: center; }
+    .intro p {
+      max-width: 850px; margin: auto; font: 300 clamp(1.7rem, 3.3vw, 2.65rem)/1.35 var(--serif);
+    }
+    .intro em { color: var(--accent); }
+
+    /* Portfolio */
+    .portfolio { padding: 70px 0 110px; }
+    .filters { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 0 0 38px; }
+    .filter-btn {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: .67rem; letter-spacing: .15em; text-transform: uppercase;
+      padding: 8px 2px; border-bottom: 1px solid transparent;
+    }
+    .filter-btn.active, .filter-btn:hover { color: var(--ink); border-color: var(--accent); }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .gallery-card {
+      border: 0; padding: 0; background: var(--paper); position: relative;
+      aspect-ratio: 4 / 5; overflow: hidden; text-align: left;
+    }
+    .gallery-card img { transition: transform .8s ease; }
+    .gallery-card:hover img { transform: scale(1.045); }
+    .gallery-card::after {
+      content: ""; position: absolute; inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.55));
+      opacity: .85;
+    }
+    .gallery-caption { position: absolute; z-index: 1; left: 22px; right: 18px; bottom: 19px; color: white; }
+    .gallery-caption small { display: block; font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+    .gallery-caption strong { display: block; font: 400 1.6rem/1.15 var(--serif); }
+    .gallery-card[hidden] { display: none; }
+
+    /* About */
+    .about { background: var(--paper); padding: 105px 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-photo { aspect-ratio: 4 / 5; max-height: 650px; overflow: hidden; }
+    .about-copy h2 { font: 300 clamp(2.7rem, 4.5vw, 4.2rem)/1.05 var(--serif); margin-bottom: 24px; }
+    .about-copy h2 em { color: var(--accent); }
+    .about-copy p { color: var(--muted); font-size: .9rem; margin-bottom: 17px; }
+    .about-sign { font: italic 1.7rem var(--serif); color: var(--accent); margin-top: 25px; }
+
+    /* Services */
+    .services { padding: 105px 0; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .service { padding: 34px 28px; text-align: center; }
+    .service + .service { border-left: 1px solid var(--line); }
+    .service-number { color: var(--accent); font-size: .65rem; letter-spacing: .2em; }
+    .service h3 { font: 400 2rem var(--serif); margin: 10px 0; }
+    .service p { color: var(--muted); font-size: .82rem; }
+
+    /* Contact */
+    .contact { background: var(--paper); padding: 105px 0; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 75px; align-items: start; }
+    .contact-copy h2 { font: 300 clamp(2.7rem, 4.8vw, 4.3rem)/1.05 var(--serif); margin-bottom: 20px; }
+    .contact-copy h2 em { color: var(--accent); }
+    .contact-copy > p { color: var(--muted); font-size: .9rem; margin-bottom: 28px; }
+    .contact-detail { margin: 18px 0; }
+    .contact-detail span { display: block; color: var(--accent); font-size: .61rem; letter-spacing: .2em; text-transform: uppercase; }
+    .contact-detail a, .contact-detail p { font: 400 1.35rem var(--serif); }
+    .contact-form { background: var(--bg); padding: 38px; border: 1px solid var(--line); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .field { margin-bottom: 22px; }
+    .field label { display: block; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+    .field input, .field textarea, .field select {
+      width: 100%; border: 0; border-bottom: 1px solid var(--line);
+      background: transparent; padding: 10px 0; outline: none; color: var(--ink);
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .contact-form .button { width: 100%; }
+    .form-note { font-size: .7rem; color: var(--muted); margin-top: 12px; text-align: center; }
+
+    /* Footer */
+    footer { background: #25221f; color: #e8e1d8; padding: 65px 0 25px; }
+    .footer-main { display: flex; justify-content: space-between; gap: 35px; align-items: start; padding-bottom: 45px; }
+    .footer-brand .logo { display: inline-block; margin-bottom: 18px; }
+    .footer-brand p { max-width: 310px; color: #aaa198; font-size: .8rem; }
+    .footer-links { display: flex; gap: 25px; flex-wrap: wrap; }
+    .footer-links a, .footer-social a { color: #c8beb4; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+    .footer-links a:hover, .footer-social a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid #46403a; padding-top: 20px; display: flex; justify-content: space-between; gap: 20px; color: #928980; font-size: .68rem; }
+
+    /* WhatsApp and lightbox */
+    .whatsapp {
+      position: fixed; z-index: 900; right: 22px; bottom: 22px;
+      width: 54px; height: 54px; border-radius: 50%; display: grid;
+      place-items: center; background: #25d366; color: white;
+      box-shadow: 0 5px 20px rgba(0,0,0,.18); font-size: 1.5rem;
+    }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 2000; background: rgba(15,14,13,.96);
+      display: none; align-items: center; justify-content: center; padding: 60px 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { width: auto; max-width: min(90vw, 1100px); height: auto; max-height: 78vh; object-fit: contain; }
+    .lightbox-close, .lightbox-prev, .lightbox-next {
+      position: absolute; border: 0; background: transparent; color: white;
+      font-size: 2rem; padding: 12px;
+    }
+    .lightbox-close { top: 15px; right: 24px; }
+    .lightbox-prev { left: 15px; top: 50%; }
+    .lightbox-next { right: 15px; top: 50%; }
+    .lightbox-label { position: absolute; bottom: 18px; color: white; font: 1.35rem var(--serif); text-align: center; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 18px; }
+      .nav-cta { display: none; }
+      .about-grid, .contact-grid { gap: 42px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 36px, 560px); }
+      .site-header { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed; inset: 0; height: 100svh; background: var(--bg);
+        display: flex; flex-direction: column; justify-content: center; gap: 28px;
+        transform: translateX(100%); transition: transform .35s ease;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { font-size: .9rem; }
+      .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .menu-toggle.active span:nth-child(2) { opacity: 0; }
+      .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .hero { min-height: 620px; height: 90svh; }
+      .intro { padding: 75px 0; }
+      .portfolio, .about, .services, .contact { padding: 75px 0; }
+      .section-heading { margin-bottom: 32px; }
+      .gallery { gap: 12px; }
+      .gallery-card { aspect-ratio: 3 / 4; }
+      .gallery-caption { left: 13px; bottom: 12px; }
+      .gallery-caption strong { font-size: 1.25rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-photo { max-height: 480px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service + .service { border-left: 0; border-top: 1px solid var(--line); }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .contact-form { padding: 25px 20px; }
+      .footer-main, .footer-bottom { flex-direction: column; }
+      .footer-main { padding-bottom: 30px; }
+      .footer-links { gap: 16px; }
+      .whatsapp { right: 15px; bottom: 15px; width: 50px; height: 50px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    QUICK CUSTOMISATION:
+    1. Replace the sample phone number in the WhatsApp links and the JavaScript below.
+    2. Replace @kdfotoz if your Instagram username is different.
+    3. Replace the sample Unsplash image URLs with your own portfolio image URLs.
+  -->
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="logo" href="#top" aria-label="KD FOTOZ home">KD FOTOZ<small>WEDDING STORIES</small></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="button nav-cta" href="#contact">Let's Talk</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="KD FOTOZ introduction">
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=2200&q=90" alt="Romantic wedding celebration">
+      </div>
+      <div class="hero-content">
+        <span class="eyebrow">Wedding Photography · Jaipur, India</span>
+        <h1>Stories that feel<br><em>like forever.</em></h1>
+        <p class="hero-copy">Honest moments, beautiful details and timeless photographs — made to bring you back to the feeling.</p>
+        <a class="button light" href="#portfolio">Explore Our Work</a>
+      </div>
+      <a class="scroll-note" href="#intro">Scroll to discover ↓</a>
+    </section>
+
+    <section class="intro" id="intro">
+      <div class="container reveal">
+        <span class="eyebrow">The art of remembering</span>
+        <p>Every celebration has a story. We capture the <em>little moments</em>, the big emotions and everything that makes your day yours.</p>
+      </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Selected stories</span>
+          <h2>A few moments, <em>beautifully kept.</em></h2>
+          <p>A collection of celebrations, connections and memories captured by KD FOTOZ.</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Filter portfolio">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All Stories</button>
+          <button class="filter-btn" data-filter="wedding" aria-pressed="false">Weddings</button>
+          <button class="filter-btn" data-filter="prewedding" aria-pressed="false">Pre-Weddings</button>
+          <button class="filter-btn" data-filter="portraits" aria-pressed="false">Portraits</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+          <button class="gallery-card reveal" data-category="wedding" data-title="A Day to Remember" aria-label="Open A Day to Remember photograph">
+            <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=85" alt="Bride and groom on their wedding day" loading="lazy">
+            <span class="gallery-caption"><small>Wedding</small><strong>A Day to Remember</strong></span>
+          </button>
+          <button class="gallery-card reveal" data-category="prewedding" data-title="Just the Two of Us" aria-label="Open Just the Two of Us photograph">
+            <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=85" alt="Couple enjoying a romantic moment" loading="lazy">
+            <span class="gallery-caption"><small>Pre-wedding</small><strong>Just the Two of Us</strong></span>
+          </button>
+          <button class="gallery-card reveal" data-category="wedding" data-title="The Celebration" aria-label="Open The Celebration photograph">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Wedding ceremony details" loading="lazy">
+            <span class="gallery-caption"><small>Wedding</small><strong>The Celebration</strong></span>
+          </button>
+          <button class="gallery-card reveal" data-category="portraits" data-title="Quiet Elegance" aria-label="Open Quiet Elegance photograph">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Editorial portrait" loading="lazy">
+            <span class="gallery-caption"><small>Portraits</small><strong>Quiet Elegance</strong></span>
+          </button>
+          <button class="gallery-card reveal" data-category="prewedding" data-title="Golden Hour" aria-label="Open Golden Hour photograph">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85" alt="Couple sharing a warm moment" loading="lazy">
+            <span class="gallery-caption"><small>Pre-wedding</small><strong>Golden Hour</strong></span>
+          </button>
+          <button class="gallery-card reveal" data-category="wedding" data-title="Forever Starts Here" aria-label="Open Forever Starts Here photograph">
+            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=900&q=85" alt="Wedding celebration with family and friends" loading="lazy">
+            <span class="gallery-caption"><small>Wedding</small><strong>Forever Starts Here</strong></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1100&q=85" alt="Professional camera used for photography" loading="lazy">
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">A little about us</span>
+          <h2>We don't just take pictures. <em>We keep feelings.</em></h2>
+          <p>KD FOTOZ is a photography studio based in Jaipur, Rajasthan. We believe the most meaningful photographs are the ones that feel real — the laughter, the happy tears, the quiet glances and the unforgettable celebrations.</p>
+          <p>From intimate pre-wedding sessions to beautiful wedding celebrations, our approach is simple: understand your story and capture it with care.</p>
+          <div class="about-sign">The KD FOTOZ team</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">What we capture</span>
+          <h2>Made for your <em>moments.</em></h2>
+          <p>Thoughtful photography for the memories you will keep coming back to.</p>
+        </div>
+        <div class="service-grid reveal">
+          <article class="service">
+            <span class="service-number">01 /</span>
+            <h3>Wedding Stories</h3>
+            <p>Real emotions, rituals, details and celebrations — captured beautifully.</p>
+          </article>
+          <article class="service">
+            <span class="service-number">02 /</span>
+            <h3>Pre-Wedding</h3>
+            <p>Relaxed, personal couple sessions that tell your story together.</p>
+          </article>
+          <article class="service">
+            <span class="service-number">03 /</span>
+            <h3>Films & Portraits</h3>
+            <p>Meaningful portraits and cinematic films to relive your special day.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">Get in touch</span>
+          <h2>Let's make something <em>memorable.</em></h2>
+          <p>Tell us a little about your celebration. We'd love to hear your plans and help you preserve the moments that matter.</p>
+          <div class="contact-detail">
+            <span>Based in</span>
+            <p>Jaipur, Rajasthan, India</p>
+          </div>
+          <div class="contact-detail">
+            <span>WhatsApp</span>
+            <a href="https://wa.me/919982444647" target="_blank" rel="noopener">+91 99824 44647</a>
+          </div>
+          <div class="contact-detail">
+            <span>Instagram</span>
+            <a href="https://www.instagram.com/kdfotoz?utm_source=ig_web_button_share_sheet&amp;fqnt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">@kdfotoz</a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" placeholder="Full name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="+91" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="event">Event Type</label>
+              <select id="event" name="event" required>
+                <option value="">Select event</option>
+                <option>Wedding</option>
+                <option>Pre-Wedding</option>
+                <option>Engagement</option>
+                <option>Portraits</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date">Event Date</label>
+              <input id="date" name="date" type="date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Tell us about your plans</label>
+            <textarea id="message" name="message" placeholder="Your venue, dates or anything you'd like us to know..."></textarea>
+          </div>
+          <button class="button" type="submit">Send Enquiry on WhatsApp</button>
+          <p class="form-note">This form opens WhatsApp with your enquiry. It does not store your information on this website.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="logo" href="#top">KD FOTOZ<small>WEDDING STORIES</small></a>
+          <p>Honest moments. Timeless photographs. Based in Jaipur, available wherever your story takes us.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#top">Home</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/kdfotoz?utm_source=ig_web_button_share_sheet&amp;fqnt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> KD FOTOZ. All rights reserved.</span>
+        <span>Jaipur, Rajasthan, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/919982444647" target="_blank" rel="noopener" aria-label="Chat with KD FOTOZ on WhatsApp">✆</a>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">×</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+    <img id="lightboxImage" src="" alt="">
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next image">›</button>
+    <div class="lightbox-label" id="lightboxLabel"></div>
+  </div>
+
+  <script>
+    // IMPORTANT: Use your real WhatsApp number with country code, without + or spaces.
+    const WHATSAPP_NUMBER = "919982444647";
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuToggle.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("locked");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      document.body.classList.toggle("locked", isOpen);
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
+    // Header background after scrolling
+    const header = document.querySelector(".site-header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 30);
+    }, { passive: true });
+
+    // Portfolio filters
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const galleryCards = [...document.querySelectorAll(".gallery-card")];
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        galleryCards.forEach(card => {
+          card.hidden = filter !== "all" && card.dataset.category !== filter;
+        });
+      });
+    });
+
+    // Portfolio lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxLabel = document.getElementById("lightboxLabel");
+    let visibleCards = [];
+    let currentImage = 0;
+
+    function refreshVisibleCards() {
+      visibleCards = galleryCards.filter(card => !card.hidden);
+    }
+    function showImage(index) {
+      refreshVisibleCards();
+      currentImage = (index + visibleCards.length) % visibleCards.length;
+      const card = visibleCards[currentImage];
+      const image = card.querySelector("img");
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightboxLabel.textContent = card.dataset.title || "";
+    }
+    function openLightbox(card) {
+      refreshVisibleCards();
+      showImage(visibleCards.indexOf(card));
+      lightbox.classList.add("open");
+      document.body.classList.add("locked");
+      document.getElementById("lightboxClose").focus();
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.classList.remove("locked");
+      lightboxImage.src = "";
+    }
+
+    galleryCards.forEach(card => card.addEventListener("click", () => openLightbox(card)));
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    document.getElementById("lightboxPrev").addEventListener("click", () => showImage(currentImage - 1));
+    document.getElementById("lightboxNext").addEventListener("click", () => showImage(currentImage + 1));
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", event => {
+      if (!lightbox.classList.contains("open")) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") showImage(currentImage - 1);
+      if (event.key === "ArrowRight") showImage(currentImage + 1);
+    });
+
+    // Contact form: compose a WhatsApp message (no backend required)
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const message = [
+        "Hello KD FOTOZ! I'd like to enquire about a photography booking.",
+        `Name: ${form.get("name")}`,
+        `Phone: ${form.get("phone")}`,
+        `Event: ${form.get("event")}`,
+        `Date: ${form.get("date") || "Not decided"}`,
+        `Message: ${form.get("message") || "Not provided"}`
+      ].join("\n");
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    // Reveal sections as they enter the screen
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
