@@ -8,7 +8,7 @@
 <title>Manali & Dharmesh | Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#4b1027;--wine2:#701d3b;--gold:#d99aaa;--gold2:#f0d99b;--cream:#fff6e9;--ink:#493324;--muted:#8c7662;--line:#e8d7b9}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7e9d5;color:var(--ink);font-family:"DM Sans",sans-serif;font-weight:300;line-height:1.7}button{font:inherit;cursor:pointer}a{color:inherit}.serif{font-family:"Cormorant Garamond",Georgia,serif}.page{max-width:760px;margin:auto;background:var(--cream);min-height:100vh;box-shadow:0 0 70px #4b102722;overflow:hidden;position:relative}.ornate{position:absolute;inset:12px;border:1px solid #c79c58;pointer-events:none;z-index:2}.ornate:before,.ornate:after{content:"✿";position:absolute;color:#b94c59;font-size:23px;background:var(--cream);padding:0 8px}.ornate:before{top:-17px;left:16px}.ornate:after{bottom:-17px;right:16px}.section{padding:76px 9%;text-align:center;position:relative;border-bottom:1px solid #eadcc5;background:linear-gradient(180deg,#fff6f7,#fcecef)}.section:before{content:"";position:absolute;inset:18px;border:1px solid #efd0d8;pointer-events:none;opacity:.55}.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#a27a3d;font-weight:600}.divider{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:20px auto}.divider:before,.divider:after{content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.divider:after{transform:rotate(180deg)}h1,h2,h3,p{position:relative}h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05}h2{font-size:clamp(42px,8vw,66px);margin:12px 0 18px;color:#684653}p{font-size:15px;color:#92727d}.smallcaps{letter-spacing:.24em;text-transform:uppercase;font-size:10px;color:#9c7947}
@@ -50,10 +50,67 @@
 @media(max-width:520px){.intro{padding:20px 10px}.door-frame{height:86svh;min-height:570px}.inner-card{padding:28px 42px}.inner-monogram{width:100px;height:100px;font-size:39px}.seal{width:124px;height:124px}.door-flower{font-size:58px}.door-frame:before,.door-frame:after{font-size:15px;letter-spacing:10px}}
 @media(max-width:520px){.section{padding:60px 7%}.count-grid{gap:6px}.count-box b{font-size:28px}.count-box{padding:10px 2px}.family-grid{gap:9px}.family-card{padding:17px 8px}.nav-inner a{padding:8px 9px;font-size:8px}.event-card{padding:18px}.ornate{inset:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.fade-up{opacity:1;transform:none}}
+
+.event-day{margin:34px auto 42px;max-width:520px;position:relative}
+.event-day>.date{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600;color:#8d586b;letter-spacing:.045em;margin:0 auto 18px;padding-bottom:12px;position:relative}
+.event-day>.date:after{content:"✧  ❀  ✧";display:block;color:#d7a4b3;font-size:14px;letter-spacing:9px;margin:8px auto 0}
+.event-day .event-card{margin:18px auto 22px;padding:3px 10px;background:transparent;border:0;border-radius:0;box-shadow:none;position:relative}
+.event-day .event-card h3{font-size:29px;margin:0 0 3px;color:#795364;font-weight:500}
+.event-day .event-card .time{margin:0;font-size:14px;color:#b17f91;letter-spacing:.12em;font-weight:500}
+.event-day .event-card p:not(.time){margin:5px auto 0;color:#a58b93;font-size:13px}
+.petal-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.petal{position:absolute;top:-8vh;color:rgba(255,255,255,.82);text-shadow:0 1px 8px rgba(255,255,255,.75),0 2px 12px rgba(194,143,160,.18);font-size:var(--size,18px);opacity:0;animation:petalDrift var(--duration,18s) linear infinite;animation-delay:var(--delay,0s);filter:drop-shadow(0 0 5px rgba(255,255,255,.5))}
+@keyframes petalDrift{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:.72}50%{transform:translate3d(var(--sway,35px),52vh,0) rotate(170deg);opacity:.55}90%{opacity:.65}100%{transform:translate3d(calc(var(--sway,35px)*-0.5),112vh,0) rotate(330deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.petal{animation:none;display:none}}
+
+/* Elegant couple monogram and typography */
+.inner-monogram{
+  width:126px;height:126px;border:1px solid #e6bdc8;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;gap:0;margin:22px auto 12px;
+  color:#8f5369;font-family:"Playfair Display",serif;
+  background:radial-gradient(circle at 35% 28%,#fffdfd 0%,#fff2f5 62%,#f3dce4 100%);
+  box-shadow:0 0 0 5px #fff8f9,0 0 0 7px #d99aaa,0 8px 24px #8c526022;
+  position:relative
+}
+.inner-monogram:before,.inner-monogram:after{content:"❀";position:absolute;color:#d19aaa;font-size:14px}
+.inner-monogram:before{top:8px;left:50%;transform:translateX(-50%)}
+.inner-monogram:after{bottom:7px;left:50%;transform:translateX(-50%)}
+.inner-monogram .monogram-letter{font:italic 600 45px/1 "Playfair Display",serif;text-shadow:0 1px 0 #fff}
+.inner-monogram .monogram-letter:last-of-type{margin-left:-4px}
+.inner-monogram .monogram-amp{font:italic 19px "Cormorant Garamond",serif;color:#c49a65;z-index:1;margin:0 -2px}
+.inner-monogram i{display:none}
+.seal .seal-monogram{display:flex;align-items:baseline;justify-content:center;gap:0;font-family:"Playfair Display",serif;line-height:1}
+.seal .seal-monogram b{font-size:48px;font-weight:500;font-style:italic;text-shadow:0 2px 3px #55283b55}
+.seal .seal-monogram i{font:italic 21px "Cormorant Garamond",serif;color:#f7dca4;margin:0 -1px}
+.inner-card h1{
+  font:400 clamp(48px,10vw,72px)/.98 "Great Vibes",cursive;
+  margin:16px 0 9px;color:#704456;letter-spacing:.01em;
+  text-shadow:0 1px 0 #fff,0 5px 18px #a66d7d18
+}
+.couple-names{
+  font:400 clamp(62px,12vw,88px)/.95 "Great Vibes",cursive!important;
+  color:#75485a!important;letter-spacing:.01em;margin:20px 0 24px!important;
+  text-shadow:0 2px 0 #fff,0 8px 22px #9d63731b
+}
+.couple-names span{font-family:"Cormorant Garamond",serif!important;font-size:.72em;font-style:italic;color:#bd9869!important;vertical-align:middle}
+@media(max-width:520px){
+ .inner-monogram{width:112px;height:112px}
+ .inner-monogram .monogram-letter{font-size:40px}
+ .seal .seal-monogram b{font-size:42px}
+ .couple-names{font-size:clamp(58px,13vw,76px)!important}
+}
 </style>
 </head>
 <body>
 <div class="page">
+  <div class="petal-layer" aria-hidden="true">
+    <span class="petal" style="left:7%;--size:15px;--duration:19s;--delay:-3s;--sway:28px">❀</span>
+    <span class="petal" style="left:22%;--size:11px;--duration:23s;--delay:-13s;--sway:-34px">✿</span>
+    <span class="petal" style="left:39%;--size:17px;--duration:21s;--delay:-8s;--sway:42px">❀</span>
+    <span class="petal" style="left:58%;--size:12px;--duration:25s;--delay:-17s;--sway:-26px">✿</span>
+    <span class="petal" style="left:76%;--size:16px;--duration:20s;--delay:-6s;--sway:32px">❀</span>
+    <span class="petal" style="left:91%;--size:10px;--duration:24s;--delay:-11s;--sway:-38px">✿</span>
+  </div>
   <div class="ornate"></div>
   <section class="intro" id="top">
     <div class="door-frame" id="doorFrame">
@@ -61,7 +118,7 @@
         <div class="inner-flower">❀</div>
         <div class="ganesh">ॐ</div>
         <div class="smallcaps">With the blessings of our elders</div>
-        <div class="inner-monogram">M <span>&</span> D</div>
+        <div class="inner-monogram"><span class="monogram-letter">M</span><span class="monogram-amp">&</span><span class="monogram-letter">D</span><i>✦</i></div>
         <h1>Manali <em>&</em> Dharmesh</h1>
         <div class="divider">✧</div>
         <p>Two hearts, one beautiful journey.<br>Join us as we begin our forever.</p>
@@ -74,7 +131,7 @@
       </div>
       <div class="seal-wrap">
         <button class="seal" id="openInvitation" aria-label="Open wedding invitation">
-          <span>M <i>&</i> D</span>
+          <span class="seal-monogram"><b>M</b><i>&</i><b>D</b></span>
           <small>OPEN INVITATION</small>
         </button>
         <div class="hint">Touch the seal to open</div>
@@ -87,9 +144,11 @@
     <div class="divider">❀</div>
     <div class="smallcaps">With the blessings of our families</div>
     <h2 class="couple-names">Manali <span style="color:#b58a45">&</span><br>Dharmesh</h2>
-    <div class="event-line">REQUEST THE PLEASURE OF YOUR COMPANY</div>
-    <p style="max-width:480px;margin:22px auto">As two families come together and two hearts begin a new journey, we request your gracious presence and blessings on the auspicious occasion of our wedding.</p>
-    <div class="name-monogram">M<span style="font-size:20px">&</span>D</div>
+    <div class="family-grid">
+      <div class="family-card"><div class="smallcaps">The Bride</div><p><strong>Manali</strong><br>Daughter of<br><strong>Mrs. Sumitra Devi</strong><br>&amp; <strong>Mr. Mahesh Kumar Kumawat</strong></p></div>
+      <div class="family-card"><div class="smallcaps">The Groom</div><p><strong>Dharmesh</strong><br>Son of<br><strong>Mrs. Hemlata Devi</strong><br>&amp; <strong>Mr. Kailash Chand Ji Kumawat</strong></p></div>
+    </div>
+    <p style="max-width:480px;margin:22px auto">With the love and blessings of our families, we request the pleasure of your company on the auspicious occasion of our wedding.</p>
     <div class="smallcaps">Tuesday · 19 January 2027 · Jaipur</div>
   </section>
 
@@ -117,30 +176,28 @@
     <h2>The Celebrations</h2>
     <p>Beautiful traditions, joyful gatherings and moments to cherish.</p>
     <div class="event-list">
-      <article class="event-card"><div class="date">Saturday · 16 January 2027</div><h3>Vinayak Pujan & Yellow Rice</h3><p class="time">9:15 AM onwards</p><p>Auspicious beginnings with prayers and blessings.</p></article>
-      <article class="event-card"><div class="date">Sunday · 17 January 2027</div><h3>Haldi & Mehndi</h3><p class="time">10:15 AM onwards</p><p>A day filled with colour, laughter and festive traditions.</p></article>
-      <article class="event-card"><div class="date">Monday · 18 January 2027</div><h3>Tika & Chak</h3><p class="time">3:15 PM onwards</p><p>Traditional family ceremonies and heartfelt blessings.</p></article>
-      <article class="event-card"><div class="date">Monday · 18 January 2027</div><h3>Mahila Sangeet</h3><p class="time">5:15 PM onwards</p><p>An evening of music, dance and celebration.</p></article>
-      <article class="event-card"><div class="date">Tuesday · 19 January 2027</div><h3>Bhaat</h3><p class="time">11:15 AM</p></article>
-      <article class="event-card"><div class="date">Tuesday · 19 January 2027</div><h3>Baraat Swagat</h3><p class="time">5:15 PM</p></article>
-      <article class="event-card"><div class="date">Tuesday · 19 January 2027</div><h3>Preetibhoj</h3><p class="time">6:15 PM</p></article>
-      <article class="event-card"><div class="date">Tuesday · 19 January 2027</div><h3>Panigrahan Sanskar</h3><p class="time">At the auspicious wedding muhurat</p><p>Join us as Manali and Dharmesh begin their married life.</p></article>
+      <div class="event-day">
+        <div class="date">Sunday · 17 January 2027</div>
+        <article class="event-card"><h3>Haldi & Mehndi</h3><p class="time">10:15 AM onwards</p></article>
+      </div>
+      <div class="event-day">
+        <div class="date">Monday · 18 January 2027</div>
+        <article class="event-card"><h3>Tika & Chak</h3><p class="time">3:15 PM onwards</p></article>
+        <article class="event-card"><h3>Mahila Sangeet</h3><p class="time">5:15 PM onwards</p></article>
+      </div>
+      <div class="event-day">
+        <div class="date">Tuesday · 19 January 2027</div>
+        <article class="event-card"><h3>Bhaat</h3><p class="time">11:15 AM</p></article>
+        <article class="event-card"><h3>Baraat Swagat</h3><p class="time">5:15 PM</p></article>
+        <article class="event-card"><h3>Preetibhoj</h3><p class="time">6:15 PM</p></article>
+        <article class="event-card"><h3>Panigrahan Sanskar</h3><p class="time">At the auspicious wedding muhurat</p></article>
+      </div>
     </div>
     <div class="venue-card"><div class="smallcaps">Pre-wedding celebrations venue</div><h3 style="font-size:32px;margin:8px 0">Krishna Paradise</h3><p>Opposite C.K.S. Hospital, Road No. 6,<br>Sikar Road, Murlipura, Jaipur</p><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Krishna+Paradise+Murlipura+Jaipur">View Location</a></div>
     <div class="venue-card"><div class="smallcaps">Wedding venue</div><h3 style="font-size:32px;margin:8px 0">Mihir Mahal Resort</h3><p>Near Daultpura Police Station,<br>Daultpura Road, Jaipur</p><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mihir+Mahal+Resort+Jaipur">View Location</a></div>
   </section>
 
-  <section class="section fade-up" id="family">
-    <div class="eyebrow">॥ श्री गुरुदेवाय नमः ॥</div>
-    <div class="divider">❀</div>
-    <h2>Two Families.<br>One Celebration.</h2>
-    <p>With the love and blessings of our elders, we invite you to be part of this special day.</p>
-    <div class="family-grid">
-      <div class="family-card"><div class="smallcaps">The Bride</div><h3>Manali</h3><p>Daughter of<br><strong>Mrs. Seema Devi</strong><br>&amp; <strong>Mr. Mahesh Kumar Kumawat</strong></p></div>
-      <div class="family-card"><div class="smallcaps">The Groom</div><h3>Dharmesh</h3><p>Son of<br><strong>Mrs. Mohini Devi</strong><br>&amp; Late <strong>Mr. Babulal Ji</strong></p></div>
-    </div>
-    <p style="max-width:480px;margin:20px auto">Your presence will make our celebration even more memorable. We look forward to welcoming you with warmth and happiness.</p>
-  </section>
+
 
   <section class="section fade-up" id="venue">
     <div class="eyebrow">We look forward to welcoming you</div>
@@ -151,7 +208,7 @@
     <a class="map-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Manali%20%26%20Dharmesh%20Wedding&dates=20270119T111500/20270119T235900&details=Wedding%20celebration%20of%20Manali%20and%20Dharmesh&location=Mihir%20Mahal%20Resort%2C%20Jaipur" target="_blank" rel="noopener">Add Wedding to Calendar</a>
   </section>
 
-  <div class="nav"><div class="nav-inner"><a href="#home">Home</a><a href="#date">Date</a><a href="#events">Events</a><a href="#family">Family</a><a href="#venue">Venue</a></div></div>
+  <div class="nav"><div class="nav-inner"><a href="#home">Home</a><a href="#date">Date</a><a href="#events">Events</a><a href="#venue">Venue</a></div></div>
   <footer class="footer"><div class="smallcaps" style="color:#e3c27d">With love & blessings</div><h2 style="color:#fff1d5;font-size:48px;margin:12px 0">Manali & Dharmesh</h2><p>19 · 01 · 2027</p><p style="font-size:11px;letter-spacing:.18em">A NEW CHAPTER BEGINS</p></footer>
 </div>
 
